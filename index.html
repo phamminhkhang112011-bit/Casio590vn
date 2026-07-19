@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            background-color:#356;
+            color: white;
+        }
+        .calculator{
+            background:#222;
+            padding:20px;
+            border-radius:15px;
+            width:320px;
+}
+        #display1 {
+            width:100%;
+            height:50px;
+            font-size:25px;
+            text-align:left;
+            margin-bottom:0px;
+            padding:10px;
+            box-sizing:border-box;
+        }
+         #display2 {
+            width:100%;
+            height:50px;
+            font-size:25px;
+            text-align:right;
+            margin-bottom:0px;
+            padding:10px;
+            box-sizing:border-box;
+        }
+        .buttons{
+            display:grid;
+      grid-template-columns:repeat(4,1fr);
+            gap:10px;
+        }
+         button{
+            height:60px;
+            font-size:22px;
+            border:none;
+            border-radius:20px;
+            cursor:pointer;
+            margin: 2px;
+         }
+         .clear {
+             background-color:#955;
+             color: white;
+         }
+         
+    </style>
+  </head>
+  <body>
+      <div class="calculator">
+        <p>Casio580</p>
+        <input type="text" id="display1" readonly>
+        <input type="text" id="display2" readonly>
+        <div class="buttons">
+        <button class="clear" onclick="clearA()">AC</button>
+        <button onclick="sqrtMode()">√</button>
+        <button onclick="append(Math.PI)">π</button>
+        <button onclick="mo()">Mode</button>
+        
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('/')">÷</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('-')">-</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.'')">.</button>
+        <button onclick="append('00')">00</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+
+        <button onclick="append('(')">(</button>
+        <button onclick="append(')')">)</button>
+        <button onclick="bien()">x</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+<script>
+const display1 = document.getElementById("display1");
+const display2 = document.getElementById("display2")
+
+function append(value) {
+
+    if (menu) {
+        menu = false;
+
+        if (value === "1") {
+            chon(1);
+            return;
+        }
+
+        if (value === "2") {
+            chon(2);
+            return;
+        }
+    }
+
+    display1.value += value;
+}
+
+let mode = "";
+
+function sqrtMode() {
+    mode = "sqrt";
+}
+
+let mot = " ";
+let menu = false;
+
+let x = 0;
+let ans = 0;
+let sto = false;
+
+function mo() {
+    menu = true;
+    display1.value = "EQN2      STO";
+    display2.value = "1         2";
+}
+function chon(choice) {
+    switch (choice){
+      case 1:
+        mot = "EQN2"
+        display1.value = "ax^2+bx+c=0";
+        display2.value = "";
+        eqnMode();
+        break;
+      case 2:
+        display1.value = "STO";
+        display2.value = "Nhan x";
+        sto = true;
+        break;
+    }
+}
+let a,b,c;
+let step = 0;
+
+function clearA() {
+    display1.value = "";
+    display2.value = "";
+}
+function eqnMode() {
+    step = 0;
+    display1.value = "";
+    display2.value = "a = ?";
+}
+function bien() {
+
+    if (sto) {
+        x = ans;
+        sto = false;
+        display1.value = "";
+        display2.value = "X = " + x;
+        return;
+    }
+
+    display1.value += x;
+}
+function calculate(){
+    try{
+    if (mode === "sqrt") {
+    display2.value = Math.sqrt(Number(display1.value));
+    mode = "";
+    return;
+}
+    if (mot == "EQN2") {
+
+    if(step == 0){
+        a = Number(display1.value);
+        display1.value = "";
+        display2.value = "b = ?";
+        step = 1;
+        return;
+    }
+
+    else if(step == 1){
+        b = Number(display1.value);
+        display1.value = "";
+        display2.value = "c = ?";
+        step = 2;
+        return;
+    }
+
+    else if(step == 2){
+        c = Number(display1.value);
+        giaiPT2();
+        return;
+    }
+}
+    
+        ans = Function('"use strict"; return (' + display1.value + ')')();
+display2.value = ans;
+    }catch{
+        display2.value = "Error";
+    }
+}
+function giaiPT2() {
+    let delta = b*b - 4*a*c;
+
+    if(delta < 0){
+        display1.value = "Vô nghiệm";
+        display2.value = "";
+    }
+    else if(delta == 0){
+        let x = -b/(2*a);
+        display1.value = "x = " + x;
+        display2.value = "";
+    }
+    else{
+        let x1 = (-b + Math.sqrt(delta))/(2*a);
+        let x2 = (-b - Math.sqrt(delta))/(2*a);
+
+        display1.value = "x1 = " + x1;
+        display2.value = "x2 = " + x2;
+    }
+}
+</script>
+</body>
+</html>
